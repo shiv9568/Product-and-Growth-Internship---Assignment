@@ -45,6 +45,7 @@ export function app(db:pg.Pool,env=process.env){
  api.get('/{*path}',(_,r)=>r.sendFile('client/dist/index.html',{root:process.cwd()}))
  const errors:express.ErrorRequestHandler=(e,_,r,_next)=>{
   const status=e instanceof z.ZodError?400:e.status??500
+  if(status>=500) console.error(e)
   const fallback=({400:'Check the fields and salary range',401:'Sign in required',403:'Access denied',404:'Record unavailable',409:'Reopen this plan before publishing',413:'Request too large'} as Record<number,string>)[status]??'Request failed'
   const detail=e instanceof z.ZodError
    ? e.issues.slice(0,3).map(i=>{
