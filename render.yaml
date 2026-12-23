@@ -1,0 +1,34 @@
+# Render Blueprint for HireFlow (Web Service + PostgreSQL)
+# Docs: https://render.com/docs/blueprint-spec
+# Note: Free Postgres expires after 30 days and free web services sleep after inactivity.
+# Switch `plan` to a paid tier (e.g. starter / basic-256mb) if you need persistent retention.
+
+databases:
+  - name: hireflow-db
+    databaseName: hireflow
+    plan: free
+
+services:
+  - type: web
+    name: hireflow
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /health
+    numInstances: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hireflow-db
+          property: connectionString
+      - key: WORKSPACE_ID
+        sync: false # Generate fresh UUID: node -e "console.log(crypto.randomUUID())"
+      - key: MCP_TOKEN
+        sync: false # Generate 32-byte base64url: node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
+      - key: APP_URL
+        sync: false # Optional override; defaults to RENDER_EXTERNAL_URL on Render
