@@ -17,3 +17,4 @@ Run `npm run verify` for a typechecked build and tests with a separate local Pos
 ## Production
 Use a hosted persistent PostgreSQL database, npm run build, npm run migrate and npm start. The local launcher is for development only. See [architecture](docs/BLUEPRINT.md), [release and Claude setup](docs/RELEASE.md), [recording script](docs/DEMO.md) and [verification log](docs/PROGRESS.md).
 # Product-and-Growth-Internship---Assignment
+# Product-and-Growth-Internship---Assignment
